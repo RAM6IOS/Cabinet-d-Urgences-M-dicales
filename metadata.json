@@ -1,0 +1,6 @@
+{
+  "name": "Cabinet d'Urgences Médicales Dr Ouzeri",
+  "description": "Cabinet d'Urgences Médicales Dr Ouzeri à Boufarik, Blida : présentation du cabinet, médecine générale et d'urgence, demande de rendez-vous et prise de contact.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
