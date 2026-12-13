@@ -5,6 +5,7 @@ interface ClinicImageProps {
   alt: string;
   aspectClass?: string;
   fallbackLabel: string;
+  fallbackClinicLabel: string;
   fallbackIcon?: string;
 }
 
@@ -13,6 +14,7 @@ export function ClinicImage({
   alt,
   aspectClass = 'aspect-[4/3]',
   fallbackLabel,
+  fallbackClinicLabel,
   fallbackIcon = 'local_hospital',
 }: ClinicImageProps) {
   const [hasError, setHasError] = useState(false);
@@ -30,9 +32,7 @@ export function ClinicImage({
           </span>
         </div>
         <span className="font-label text-label-md text-primary">{fallbackLabel}</span>
-        <span className="font-body text-body-sm text-outline">
-          Cabinet d&apos;Urgences Médicales Dr Ouzeri — Boufarik
-        </span>
+        <span className="font-body text-body-sm text-outline">{fallbackClinicLabel}</span>
       </div>
     );
   }

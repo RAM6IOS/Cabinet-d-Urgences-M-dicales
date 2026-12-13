@@ -2,20 +2,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { CallToast } from './components/CallToast';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { TRANSLATIONS } from './i18n/translations';
 import { AccueilPage } from './pages/AccueilPage';
 import { DemandeRendezVousPage } from './pages/DemandeRendezVousPage';
 import { LeCabinetPage } from './pages/LeCabinetPage';
 import { NosServicesPage } from './pages/NosServicesPage';
 import { PrendreContactPage } from './pages/PrendreContactPage';
-import type { NavigateOptions, PageRoute, ToastMessage } from './types';
+import type { Language, NavigateOptions, PageRoute, ToastMessage } from './types';
 
-const ROUTE_TITLES: Record<PageRoute, string> = {
-  accueil: "Accueil — Cabinet d'Urgences Médicales Dr Ouzeri",
-  'le-cabinet': "Le Cabinet — Cabinet d'Urgences Médicales Dr Ouzeri",
-  'nos-services': "Nos Services — Cabinet d'Urgences Médicales Dr Ouzeri",
-  'prendre-contact': "Prendre Contact — Cabinet d'Urgences Médicales Dr Ouzeri",
-  'demande-rendez-vous': "Demande de Rendez-vous — Cabinet d'Urgences Médicales Dr Ouzeri",
-};
+const LANGUAGE_STORAGE_KEY = 'cabinet_dr_ouzeri_lang';
 
 const ROUTE_PATHS: Record<PageRoute, string> = {
   accueil: '/',
@@ -34,8 +29,19 @@ function parseRouteFromLocation(): PageRoute {
   return 'accueil';
 }
 
+function getInitialLanguage(): Language {
+  try {
+    const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    if (saved === 'ar' || saved === 'fr') return saved;
+  } catch {
+    // Ignore storage errors
+  }
+  return 'fr';
+}
+
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(() => parseRouteFromLocation());
+  const [language, setLanguage] = useState<Language>(() => getInitialLanguage());
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -56,12 +62,22 @@ export default function App() {
   }, []);
 
   const handleCallTrigger = useCallback(() => {
-    showToast('Appel vers le cabinet', '0669 94 83 09', 'call');
-  }, [showToast]);
+    showToast(TRANSLATIONS[language].toast.callTitle, '0669 94 83 09', 'call');
+  }, [language, showToast]);
 
   const handleFacebookTrigger = useCallback(() => {
-    showToast('Page Facebook du cabinet', 'Lien confirmé au 0669 94 83 09', 'public');
-  }, [showToast]);
+    const t = TRANSLATIONS[language].toast;
+    showToast(t.facebookTitle, t.facebookDetail, 'public');
+  }, [language, showToast]);
+
+  const handleLanguageChange = useCallback((nextLang: Language) => {
+    setLanguage(nextLang);
+    try {
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLang);
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
 
   const scrollToTarget = useCallback((hash?: string) => {
     if (hash) {
@@ -92,8 +108,10 @@ export default function App() {
   );
 
   useEffect(() => {
-    document.title = ROUTE_TITLES[currentRoute];
-  }, [currentRoute]);
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    document.title = TRANSLATIONS[language].routeTitles[currentRoute];
+  }, [currentRoute, language]);
 
   useEffect(() => {
     const initialHash = window.location.hash.replace(/^#/, '');
@@ -121,35 +139,58 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-surface text-on-surface font-body antialiased">
       <Header
         currentRoute={currentRoute}
+        language={language}
+        onLanguageChange={handleLanguageChange}
         onNavigate={handleNavigate}
         onCallTrigger={handleCallTrigger}
       />
 
       <main className="flex-1">
         {currentRoute === 'accueil' && (
-          <AccueilPage onNavigate={handleNavigate} onCallTrigger={handleCallTrigger} />
+          <AccueilPage
+            language={language}
+            onNavigate={handleNavigate}
+            onCallTrigger={handleCallTrigger}
+          />
         )}
         {currentRoute === 'le-cabinet' && (
-          <LeCabinetPage onNavigate={handleNavigate} onCallTrigger={handleCallTrigger} />
+          <LeCabinetPage
+            language={language}
+            onNavigate={handleNavigate}
+            onCallTrigger={handleCallTrigger}
+          />
         )}
         {currentRoute === 'nos-services' && (
-          <NosServicesPage onNavigate={handleNavigate} onCallTrigger={handleCallTrigger} />
+          <NosServicesPage
+            language={language}
+            onNavigate={handleNavigate}
+            onCallTrigger={handleCallTrigger}
+          />
         )}
         {currentRoute === 'prendre-contact' && (
-          <PrendreContactPage onNavigate={handleNavigate} onCallTrigger={handleCallTrigger} />
+          <PrendreContactPage
+            language={language}
+            onNavigate={handleNavigate}
+            onCallTrigger={handleCallTrigger}
+          />
         )}
         {currentRoute === 'demande-rendez-vous' && (
-          <DemandeRendezVousPage onNavigate={handleNavigate} onCallTrigger={handleCallTrigger} />
+          <DemandeRendezVousPage
+            language={language}
+            onNavigate={handleNavigate}
+            onCallTrigger={handleCallTrigger}
+          />
         )}
       </main>
 
       <Footer
+        language={language}
         onNavigate={handleNavigate}
         onCallTrigger={handleCallTrigger}
         onFacebookTrigger={handleFacebookTrigger}
       />
 
-      <CallToast toast={toast} onClose={() => setToast(null)} />
+      <CallToast language={language} toast={toast} onClose={() => setToast(null)} />
     </div>
   );
 }

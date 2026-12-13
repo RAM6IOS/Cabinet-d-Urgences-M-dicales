@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { EmergencyBanner } from '../components/EmergencyBanner';
-import type { NavigateFn } from '../types';
+import { TRANSLATIONS } from '../i18n/translations';
+import type { Language, NavigateFn } from '../types';
 
 interface PrendreContactPageProps {
+  language: Language;
   onNavigate: NavigateFn;
   onCallTrigger: () => void;
 }
@@ -14,13 +16,19 @@ interface ContactFormErrors {
   message?: boolean;
 }
 
-export function PrendreContactPage({ onNavigate, onCallTrigger }: PrendreContactPageProps) {
+export function PrendreContactPage({
+  language,
+  onNavigate,
+  onCallTrigger,
+}: PrendreContactPageProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [reason, setReason] = useState('');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+
+  const t = TRANSLATIONS[language].prendreContact;
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -56,14 +64,13 @@ export function PrendreContactPage({ onNavigate, onCallTrigger }: PrendreContact
             <span className="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">
               contact_phone
             </span>
-            <span className="font-label text-label-md">Coordonnées et accès</span>
+            <span className="font-label text-label-md">{t.badge}</span>
           </div>
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-primary text-balance">
-            Prendre Contact
+            {t.h1}
           </h1>
           <p className="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
-            Retrouvez les coordonnées du Cabinet d&apos;Urgences Médicales Dr Ouzeri à Boufarik ou adressez une
-            demande d&apos;information administrative générale.
+            {t.subtitle}
           </p>
         </div>
       </section>
@@ -82,17 +89,18 @@ export function PrendreContactPage({ onNavigate, onCallTrigger }: PrendreContact
                   </span>
                 </div>
                 <div className="flex flex-col gap-gutter-xs">
-                  <span className="font-label text-label-sm text-outline uppercase tracking-wider">Téléphone</span>
+                  <span className="font-label text-label-sm text-outline uppercase tracking-wider">
+                    {t.phoneLabel}
+                  </span>
                   <a
                     href="tel:0669948309"
                     onClick={onCallTrigger}
-                    className="font-mono text-title-lg text-primary hover:text-secondary tabular-nums"
+                    dir="ltr"
+                    className="font-mono text-title-lg text-primary hover:text-secondary tabular-nums self-start"
                   >
                     0669 94 83 09
                   </a>
-                  <span className="font-body text-body-sm text-on-surface-variant">
-                    Appel direct vers l&apos;accueil du cabinet.
-                  </span>
+                  <span className="font-body text-body-sm text-on-surface-variant">{t.phoneDesc}</span>
                 </div>
               </div>
 
@@ -103,11 +111,13 @@ export function PrendreContactPage({ onNavigate, onCallTrigger }: PrendreContact
                   </span>
                 </div>
                 <div className="flex flex-col gap-gutter-xs">
-                  <span className="font-label text-label-sm text-outline uppercase tracking-wider">Adresse</span>
+                  <span className="font-label text-label-sm text-outline uppercase tracking-wider">
+                    {t.addressLabel}
+                  </span>
                   <p className="font-headline text-title-md text-primary">
-                    83, Rue Si Ben Youcef
+                    {t.addressLine1}
                     <br />
-                    Boufarik, Blida, Algérie.
+                    {t.addressLine2}
                   </p>
                 </div>
               </div>
@@ -120,11 +130,9 @@ export function PrendreContactPage({ onNavigate, onCallTrigger }: PrendreContact
                 </div>
                 <div className="flex flex-col gap-gutter-xs">
                   <span className="font-label text-label-sm text-outline uppercase tracking-wider">
-                    Horaires d&apos;ouverture
+                    {t.hoursLabel}
                   </span>
-                  <p className="font-body text-body-md text-on-surface-variant">
-                    Horaires d&apos;ouverture à confirmer directement auprès du cabinet avant tout déplacement.
-                  </p>
+                  <p className="font-body text-body-md text-on-surface-variant">{t.hoursDesc}</p>
                 </div>
               </div>
 
@@ -138,11 +146,9 @@ export function PrendreContactPage({ onNavigate, onCallTrigger }: PrendreContact
                   <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                     chat
                   </span>
-                  <span>Contacter via WhatsApp (si disponible)</span>
+                  <span>{t.whatsappBtn}</span>
                 </a>
-                <p className="font-body text-body-sm text-outline">
-                  Canal WhatsApp activé uniquement sous réserve de confirmation par le cabinet.
-                </p>
+                <p className="font-body text-body-sm text-outline">{t.whatsappNote}</p>
               </div>
             </div>
 
@@ -154,20 +160,18 @@ export function PrendreContactPage({ onNavigate, onCallTrigger }: PrendreContact
                     pin_drop
                   </span>
                 </div>
-                <h2 className="font-headline text-title-md text-primary">Localisation Google Maps</h2>
-                <p className="font-body text-body-sm text-on-primary-container max-w-xs">
-                  83, Rue Si Ben Youcef, Boufarik, Blida, Algérie
-                </p>
+                <h2 className="font-headline text-title-md text-primary">{t.mapsTitle}</h2>
+                <p className="font-body text-body-sm text-on-primary-container max-w-xs">{t.mapsAddress}</p>
               </div>
               <div className="p-gutter-md bg-surface flex items-center justify-between gap-gutter-sm">
-                <span className="font-label text-label-sm text-outline">Boufarik, Blida</span>
+                <span className="font-label text-label-sm text-outline">{t.mapsCity}</span>
                 <a
                   href="https://maps.google.com/?q=83+Rue+Si+Ben+Youcef+Boufarik+Blida+Algerie"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-label text-label-md text-secondary hover:text-secondary-hover"
                 >
-                  <span>Ouvrir dans Maps</span>
+                  <span>{t.mapsOpen}</span>
                   <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                     open_in_new
                   </span>
@@ -179,10 +183,8 @@ export function PrendreContactPage({ onNavigate, onCallTrigger }: PrendreContact
           {/* Right Column: Administrative Contact Form */}
           <div className="lg:col-span-7 bg-surface border border-outline-variant rounded-md p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
             <div className="flex flex-col gap-gutter-xs">
-              <h2 className="font-headline text-headline-md text-primary">Formulaire de contact</h2>
-              <p className="font-body text-body-md text-on-surface-variant">
-                Réservé aux demandes d&apos;informations administratives générales.
-              </p>
+              <h2 className="font-headline text-headline-md text-primary">{t.formTitle}</h2>
+              <p className="font-body text-body-md text-on-surface-variant">{t.formSubtitle}</p>
             </div>
 
             {/* Sensitive data warning */}
@@ -193,9 +195,7 @@ export function PrendreContactPage({ onNavigate, onCallTrigger }: PrendreContact
               <span className="material-symbols-outlined text-primary shrink-0 mt-0.5" aria-hidden="true">
                 privacy_tip
               </span>
-              <span className="font-body text-body-sm">
-                Merci de ne communiquer aucune information médicale sensible ou confidentielle via ce formulaire.
-              </span>
+              <span className="font-body text-body-sm">{t.privacyAlert}</span>
             </div>
 
             {submitted ? (
@@ -209,11 +209,8 @@ export function PrendreContactPage({ onNavigate, onCallTrigger }: PrendreContact
                     check_circle
                   </span>
                   <div className="flex flex-col gap-gutter-xs">
-                    <h3 className="font-headline text-title-md">Demande envoyée</h3>
-                    <p className="font-body text-body-md">
-                      Votre message administratif a bien été enregistré. Notre équipe vous répondra dans les meilleurs
-                      délais par téléphone.
-                    </p>
+                    <h3 className="font-headline text-title-md">{t.successTitle}</h3>
+                    <p className="font-body text-body-md">{t.successDesc}</p>
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-gutter-md pt-gutter-xs">
@@ -225,21 +222,21 @@ export function PrendreContactPage({ onNavigate, onCallTrigger }: PrendreContact
                     }}
                     className="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover transition-colors duration-150"
                   >
-                    Retour à l&apos;accueil
+                    {t.successHomeBtn}
                   </a>
                   <button
                     type="button"
                     onClick={handleReset}
                     className="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-surface border border-outline-variant text-primary font-label text-label-md hover:bg-surface-container-low transition-colors duration-150"
                   >
-                    Envoyer un autre message
+                    {t.successResetBtn}
                   </button>
                 </div>
               </div>
             ) : (
               <form id="contact-form" noValidate onSubmit={handleSubmit} className="flex flex-col gap-gutter-md">
                 <label className="flex flex-col gap-gutter-xs">
-                  <span className="font-label text-label-md text-on-surface">Nom complet *</span>
+                  <span className="font-label text-label-md text-on-surface">{t.nameLabel}</span>
                   <input
                     id="c-name"
                     name="name"
@@ -251,23 +248,24 @@ export function PrendreContactPage({ onNavigate, onCallTrigger }: PrendreContact
                       if (errors.name) setErrors((prev) => ({ ...prev, name: false }));
                     }}
                     aria-invalid={errors.name ? 'true' : undefined}
-                    placeholder="Votre nom et prénom"
+                    placeholder={t.namePlaceholder}
                     className="w-full rounded border border-outline-variant bg-surface px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-2 focus:ring-primary-container focus:outline-none"
                   />
                   {errors.name && (
                     <span role="alert" className="font-body text-body-sm text-error">
-                      Veuillez indiquer votre nom complet.
+                      {t.nameError}
                     </span>
                   )}
                 </label>
 
                 <label className="flex flex-col gap-gutter-xs">
-                  <span className="font-label text-label-md text-on-surface">Numéro de téléphone *</span>
+                  <span className="font-label text-label-md text-on-surface">{t.phoneFieldLabel}</span>
                   <input
                     id="c-phone"
                     name="phone"
                     type="tel"
                     inputMode="tel"
+                    dir="ltr"
                     required
                     value={phone}
                     onChange={(e) => {
@@ -275,20 +273,18 @@ export function PrendreContactPage({ onNavigate, onCallTrigger }: PrendreContact
                       if (errors.phone) setErrors((prev) => ({ ...prev, phone: false }));
                     }}
                     aria-invalid={errors.phone ? 'true' : undefined}
-                    placeholder="06 XX XX XX XX"
-                    className="w-full rounded border border-outline-variant bg-surface px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-2 focus:ring-primary-container focus:outline-none"
+                    placeholder={t.phonePlaceholder}
+                    className="w-full rounded border border-outline-variant bg-surface px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-2 focus:ring-primary-container focus:outline-none rtl:text-right"
                   />
                   {errors.phone && (
                     <span role="alert" className="font-body text-body-sm text-error">
-                      Veuillez saisir un numéro de téléphone valide.
+                      {t.phoneError}
                     </span>
                   )}
                 </label>
 
                 <label className="flex flex-col gap-gutter-xs">
-                  <span className="font-label text-label-md text-on-surface">
-                    Motif de contact (demande administrative générale) *
-                  </span>
+                  <span className="font-label text-label-md text-on-surface">{t.reasonLabel}</span>
                   <select
                     id="c-reason"
                     name="reason"
@@ -301,20 +297,20 @@ export function PrendreContactPage({ onNavigate, onCallTrigger }: PrendreContact
                     aria-invalid={errors.reason ? 'true' : undefined}
                     className="w-full rounded border border-outline-variant bg-surface px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-secondary focus:ring-2 focus:ring-primary-container focus:outline-none"
                   >
-                    <option value="">Sélectionner un motif</option>
-                    <option value="info">Demande d&apos;information générale</option>
-                    <option value="horaires">Confirmation des horaires et accès</option>
-                    <option value="administratif">Question administrative</option>
+                    <option value="">{t.reasonPlaceholder}</option>
+                    <option value="info">{t.reasonOptions.info}</option>
+                    <option value="horaires">{t.reasonOptions.horaires}</option>
+                    <option value="administratif">{t.reasonOptions.administratif}</option>
                   </select>
                   {errors.reason && (
                     <span role="alert" className="font-body text-body-sm text-error">
-                      Veuillez sélectionner un motif de contact.
+                      {t.reasonError}
                     </span>
                   )}
                 </label>
 
                 <label className="flex flex-col gap-gutter-xs">
-                  <span className="font-label text-label-md text-on-surface">Message *</span>
+                  <span className="font-label text-label-md text-on-surface">{t.messageLabel}</span>
                   <textarea
                     id="c-message"
                     name="message"
@@ -326,12 +322,12 @@ export function PrendreContactPage({ onNavigate, onCallTrigger }: PrendreContact
                       if (errors.message) setErrors((prev) => ({ ...prev, message: false }));
                     }}
                     aria-invalid={errors.message ? 'true' : undefined}
-                    placeholder="Votre question administrative..."
+                    placeholder={t.messagePlaceholder}
                     className="w-full rounded border border-outline-variant bg-surface px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-2 focus:ring-primary-container focus:outline-none"
                   />
                   {errors.message && (
                     <span role="alert" className="font-body text-body-sm text-error">
-                      Veuillez rédiger votre message.
+                      {t.messageError}
                     </span>
                   )}
                 </label>
@@ -341,7 +337,7 @@ export function PrendreContactPage({ onNavigate, onCallTrigger }: PrendreContact
                     type="submit"
                     className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 transition-colors duration-150"
                   >
-                    <span className="font-label text-label-lg">Envoyer ma demande</span>
+                    <span className="font-label text-label-lg">{t.submitBtn}</span>
                   </button>
                   <a
                     href="#demande-rendez-vous"
@@ -351,7 +347,7 @@ export function PrendreContactPage({ onNavigate, onCallTrigger }: PrendreContact
                     }}
                     className="font-label text-label-md text-secondary hover:text-secondary-hover"
                   >
-                    Ou demander un rendez-vous →
+                    {t.rdvLink}
                   </a>
                 </div>
               </form>
@@ -360,7 +356,7 @@ export function PrendreContactPage({ onNavigate, onCallTrigger }: PrendreContact
         </div>
       </section>
 
-      <EmergencyBanner onCallTrigger={onCallTrigger} />
+      <EmergencyBanner language={language} onCallTrigger={onCallTrigger} />
     </>
   );
 }

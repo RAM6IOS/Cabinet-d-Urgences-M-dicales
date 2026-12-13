@@ -1,15 +1,20 @@
 import { ClinicImage } from '../components/ClinicImage';
 import { EmergencyBanner } from '../components/EmergencyBanner';
-import type { NavigateFn } from '../types';
+import { TRANSLATIONS } from '../i18n/translations';
+import type { Language, NavigateFn } from '../types';
 
 interface AccueilPageProps {
+  language: Language;
   onNavigate: NavigateFn;
   onCallTrigger: () => void;
 }
 
 const HERO_IMAGE_URL = '/src/assets/images/hero_clinic_consultation_1797173268881.jpg';
 
-export function AccueilPage({ onNavigate, onCallTrigger }: AccueilPageProps) {
+export function AccueilPage({ language, onNavigate, onCallTrigger }: AccueilPageProps) {
+  const t = TRANSLATIONS[language].accueil;
+  const clinicFallback = TRANSLATIONS[language].imageFallback.clinicLabel;
+
   return (
     <>
       {/* Hero Section */}
@@ -20,18 +25,15 @@ export function AccueilPage({ onNavigate, onCallTrigger }: AccueilPageProps) {
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 location_on
               </span>
-              <span className="font-label text-label-md">
-                Cabinet d&apos;Urgences Médicales · Boufarik, Blida
-              </span>
+              <span className="font-label text-label-md">{t.badge}</span>
             </div>
 
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-primary text-balance">
-              Votre santé, notre priorité.
+              {t.h1}
             </h1>
 
             <p className="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
-              Le Cabinet d&apos;Urgences Médicales Dr Ouzeri vous accueille à Boufarik. Retrouvez toutes les
-              informations pratiques et contactez notre équipe.
+              {t.subtitle}
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md pt-gutter-xs">
@@ -43,7 +45,7 @@ export function AccueilPage({ onNavigate, onCallTrigger }: AccueilPageProps) {
                 <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
                   call
                 </span>
-                <span className="font-label text-label-lg">Appeler le cabinet</span>
+                <span className="font-label text-label-lg">{t.callBtn}</span>
               </a>
 
               <a
@@ -57,7 +59,7 @@ export function AccueilPage({ onNavigate, onCallTrigger }: AccueilPageProps) {
                 <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
                   map
                 </span>
-                <span className="font-label text-label-lg">Nous localiser</span>
+                <span className="font-label text-label-lg">{t.locateBtn}</span>
               </a>
             </div>
 
@@ -66,13 +68,15 @@ export function AccueilPage({ onNavigate, onCallTrigger }: AccueilPageProps) {
                 <span className="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">
                   pin_drop
                 </span>
-                <span>83, Rue Si Ben Youcef, Boufarik</span>
+                <span>{t.addressShort}</span>
               </div>
               <div className="flex items-center gap-gutter-xs">
                 <span className="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">
                   phone_in_talk
                 </span>
-                <span className="font-mono text-mono-md text-primary tabular-nums">0669 94 83 09</span>
+                <span className="font-mono text-mono-md text-primary tabular-nums" dir="ltr">
+                  0669 94 83 09
+                </span>
               </div>
             </div>
           </div>
@@ -81,9 +85,10 @@ export function AccueilPage({ onNavigate, onCallTrigger }: AccueilPageProps) {
             <div className="rounded-lg overflow-hidden border border-outline-variant bg-surface-container-low">
               <ClinicImage
                 src={HERO_IMAGE_URL}
-                alt="Consultation médicale au Cabinet Dr Ouzeri à Boufarik"
+                alt={t.heroImageAlt}
                 aspectClass="aspect-[4/3]"
-                fallbackLabel="Consultation médicale au Cabinet Dr Ouzeri"
+                fallbackLabel={t.heroImageFallback}
+                fallbackClinicLabel={clinicFallback}
                 fallbackIcon="stethoscope"
               />
             </div>
@@ -96,12 +101,9 @@ export function AccueilPage({ onNavigate, onCallTrigger }: AccueilPageProps) {
         <div className="max-w-[1200px] mx-auto px-gutter-lg md:px-gutter-xl flex flex-col gap-gutter-xl">
           <div className="max-w-2xl flex flex-col gap-gutter-sm">
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
-              Un accueil médical de proximité à Boufarik
+              {t.introTitle}
             </h2>
-            <p className="font-body text-body-md text-on-surface-variant text-pretty">
-              Le Cabinet d&apos;Urgences Médicales Dr Ouzeri s&apos;engage à offrir aux patients une écoute attentive,
-              une orientation claire et un accès simplifié aux informations essentielles du cabinet.
-            </p>
+            <p className="font-body text-body-md text-on-surface-variant text-pretty">{t.introDesc}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
@@ -112,12 +114,9 @@ export function AccueilPage({ onNavigate, onCallTrigger }: AccueilPageProps) {
                 </span>
               </div>
               <header className="flex flex-col gap-gutter-xs">
-                <h3 className="font-headline text-title-lg text-primary">Écoute et accueil</h3>
+                <h3 className="font-headline text-title-lg text-primary">{t.card1Title}</h3>
               </header>
-              <p className="font-body text-body-md text-on-surface-variant">
-                Une prise en charge centrée sur le patient, dans un cadre calme, structuré et respectueux de votre
-                confidentialité.
-              </p>
+              <p className="font-body text-body-md text-on-surface-variant">{t.card1Desc}</p>
             </article>
 
             <article className="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
@@ -127,12 +126,9 @@ export function AccueilPage({ onNavigate, onCallTrigger }: AccueilPageProps) {
                 </span>
               </div>
               <header className="flex flex-col gap-gutter-xs">
-                <h3 className="font-headline text-title-lg text-primary">Orientation claire</h3>
+                <h3 className="font-headline text-title-lg text-primary">{t.card2Title}</h3>
               </header>
-              <p className="font-body text-body-md text-on-surface-variant">
-                Retrouvez facilement les pôles de médecine générale et de médecine d&apos;urgence ainsi que les
-                modalités de contact du cabinet.
-              </p>
+              <p className="font-body text-body-md text-on-surface-variant">{t.card2Desc}</p>
             </article>
 
             <article className="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md h-full">
@@ -142,11 +138,9 @@ export function AccueilPage({ onNavigate, onCallTrigger }: AccueilPageProps) {
                 </span>
               </div>
               <header className="flex flex-col gap-gutter-xs">
-                <h3 className="font-headline text-title-lg text-primary">Ancrage local</h3>
+                <h3 className="font-headline text-title-lg text-primary">{t.card3Title}</h3>
               </header>
-              <p className="font-body text-body-md text-on-surface-variant">
-                Situé au 83, Rue Si Ben Youcef à Boufarik, dans la wilaya de Blida, avec accès direct par téléphone.
-              </p>
+              <p className="font-body text-body-md text-on-surface-variant">{t.card3Desc}</p>
             </article>
           </div>
         </div>
@@ -161,11 +155,9 @@ export function AccueilPage({ onNavigate, onCallTrigger }: AccueilPageProps) {
                 <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
                   stethoscope
                 </span>
-                <h3 className="font-headline text-title-lg text-primary">Découvrir nos services</h3>
+                <h3 className="font-headline text-title-lg text-primary">{t.quickServicesTitle}</h3>
               </div>
-              <p className="font-body text-body-md text-on-surface-variant">
-                Consultez la présentation des domaines du cabinet : médecine générale et médecine d&apos;urgence.
-              </p>
+              <p className="font-body text-body-md text-on-surface-variant">{t.quickServicesDesc}</p>
             </div>
             <footer className="pt-gutter-sm border-t border-outline-variant">
               <a
@@ -176,8 +168,8 @@ export function AccueilPage({ onNavigate, onCallTrigger }: AccueilPageProps) {
                 }}
                 className="inline-flex items-center gap-gutter-sm font-label text-label-lg text-primary hover:text-secondary-hover"
               >
-                <span>Voir nos services</span>
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                <span>{t.quickServicesCta}</span>
+                <span className="material-symbols-outlined text-title-md rtl:rotate-180" aria-hidden="true">
                   arrow_forward
                 </span>
               </a>
@@ -190,12 +182,9 @@ export function AccueilPage({ onNavigate, onCallTrigger }: AccueilPageProps) {
                 <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
                   calendar_month
                 </span>
-                <h3 className="font-headline text-title-lg text-primary">Demande de rendez-vous</h3>
+                <h3 className="font-headline text-title-lg text-primary">{t.quickRdvTitle}</h3>
               </div>
-              <p className="font-body text-body-md text-on-surface-variant">
-                Soumettez une demande de créneau pour une consultation non urgente. Notre équipe vous recontactera pour
-                confirmation.
-              </p>
+              <p className="font-body text-body-md text-on-surface-variant">{t.quickRdvDesc}</p>
             </div>
             <footer className="pt-gutter-sm border-t border-outline-variant">
               <a
@@ -206,8 +195,8 @@ export function AccueilPage({ onNavigate, onCallTrigger }: AccueilPageProps) {
                 }}
                 className="inline-flex items-center gap-gutter-sm font-label text-label-lg text-primary hover:text-secondary-hover"
               >
-                <span>Demander un rendez-vous</span>
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                <span>{t.quickRdvCta}</span>
+                <span className="material-symbols-outlined text-title-md rtl:rotate-180" aria-hidden="true">
                   arrow_forward
                 </span>
               </a>
@@ -216,7 +205,7 @@ export function AccueilPage({ onNavigate, onCallTrigger }: AccueilPageProps) {
         </div>
       </section>
 
-      <EmergencyBanner onCallTrigger={onCallTrigger} />
+      <EmergencyBanner language={language} onCallTrigger={onCallTrigger} />
     </>
   );
 }

@@ -1,12 +1,16 @@
 import { EmergencyBanner } from '../components/EmergencyBanner';
-import type { NavigateFn } from '../types';
+import { TRANSLATIONS } from '../i18n/translations';
+import type { Language, NavigateFn } from '../types';
 
 interface NosServicesPageProps {
+  language: Language;
   onNavigate: NavigateFn;
   onCallTrigger: () => void;
 }
 
-export function NosServicesPage({ onNavigate, onCallTrigger }: NosServicesPageProps) {
+export function NosServicesPage({ language, onNavigate, onCallTrigger }: NosServicesPageProps) {
+  const t = TRANSLATIONS[language].nosServices;
+
   return (
     <>
       {/* Page Header */}
@@ -16,14 +20,13 @@ export function NosServicesPage({ onNavigate, onCallTrigger }: NosServicesPagePr
             <span className="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">
               medical_services
             </span>
-            <span className="font-label text-label-md">Domaines d&apos;activité</span>
+            <span className="font-label text-label-md">{t.badge}</span>
           </div>
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-primary text-balance">
-            Nos Services
+            {t.h1}
           </h1>
           <p className="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
-            Le Cabinet d&apos;Urgences Médicales Dr Ouzeri s&apos;articule autour de deux domaines principaux. Les
-            détails pratiques et modalités d&apos;accueil sont confirmés directement par le cabinet.
+            {t.subtitle}
           </p>
         </div>
       </section>
@@ -40,12 +43,9 @@ export function NosServicesPage({ onNavigate, onCallTrigger }: NosServicesPagePr
                 </span>
               </div>
               <header className="flex flex-col gap-gutter-xs">
-                <h2 className="font-headline text-headline-md text-primary">Médecine générale</h2>
+                <h2 className="font-headline text-headline-md text-primary">{t.generalTitle}</h2>
               </header>
-              <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                Accueil et consultations de médecine générale pour les besoins courants de santé. Le détail précis des
-                prestations est soumis à validation directe par le cabinet.
-              </p>
+              <p className="font-body text-body-md text-on-surface-variant text-pretty">{t.generalDesc}</p>
             </div>
             <footer className="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
               <a
@@ -56,8 +56,8 @@ export function NosServicesPage({ onNavigate, onCallTrigger }: NosServicesPagePr
                 }}
                 className="inline-flex items-center gap-gutter-sm font-label text-label-lg text-secondary hover:text-secondary-hover"
               >
-                <span>Demander un rendez-vous</span>
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                <span>{t.generalCta}</span>
+                <span className="material-symbols-outlined text-title-md rtl:rotate-180" aria-hidden="true">
                   arrow_forward
                 </span>
               </a>
@@ -73,12 +73,9 @@ export function NosServicesPage({ onNavigate, onCallTrigger }: NosServicesPagePr
                 </span>
               </div>
               <header className="flex flex-col gap-gutter-xs">
-                <h2 className="font-headline text-headline-md text-primary">Médecine d&apos;urgence</h2>
+                <h2 className="font-headline text-headline-md text-primary">{t.emergencyTitle}</h2>
               </header>
-              <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                Orientation et prise en charge relevant de la médecine d&apos;urgence au sein du cabinet. Le champ exact
-                des interventions est à confirmer auprès de l&apos;équipe médicale.
-              </p>
+              <p className="font-body text-body-md text-on-surface-variant text-pretty">{t.emergencyDesc}</p>
             </div>
             <footer className="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
               <a
@@ -89,7 +86,7 @@ export function NosServicesPage({ onNavigate, onCallTrigger }: NosServicesPagePr
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                   call
                 </span>
-                <span>Appeler le cabinet</span>
+                <span>{t.emergencyCta}</span>
               </a>
             </footer>
           </article>
@@ -105,11 +102,8 @@ export function NosServicesPage({ onNavigate, onCallTrigger }: NosServicesPagePr
                 info
               </span>
               <div className="flex flex-col gap-gutter-xs">
-                <h3 className="font-headline text-title-md text-primary">Renseignements complémentaires</h3>
-                <p className="font-body text-body-md text-on-primary-container max-w-prose">
-                  Pour connaître la disponibilité du cabinet ou obtenir une information pratique avant votre déplacement,
-                  contactez notre accueil par téléphone au 0669 94 83 09.
-                </p>
+                <h3 className="font-headline text-title-md text-primary">{t.infoTitle}</h3>
+                <p className="font-body text-body-md text-on-primary-container max-w-prose">{t.infoDesc}</p>
               </div>
             </div>
             <a
@@ -120,13 +114,13 @@ export function NosServicesPage({ onNavigate, onCallTrigger }: NosServicesPagePr
               }}
               className="inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-hover shrink-0 font-label text-label-lg transition-colors duration-150 whitespace-nowrap"
             >
-              <span>Prendre contact</span>
+              <span>{t.infoCta}</span>
             </a>
           </div>
         </div>
       </section>
 
-      <EmergencyBanner onCallTrigger={onCallTrigger} />
+      <EmergencyBanner language={language} onCallTrigger={onCallTrigger} />
     </>
   );
 }

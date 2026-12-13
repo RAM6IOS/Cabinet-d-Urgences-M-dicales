@@ -1,8 +1,14 @@
+import { TRANSLATIONS } from '../i18n/translations';
+import type { Language } from '../types';
+
 interface EmergencyBannerProps {
+  language: Language;
   onCallTrigger: () => void;
 }
 
-export function EmergencyBanner({ onCallTrigger }: EmergencyBannerProps) {
+export function EmergencyBanner({ language, onCallTrigger }: EmergencyBannerProps) {
+  const t = TRANSLATIONS[language].emergency;
+
   return (
     <section
       aria-labelledby="emergency-title"
@@ -18,11 +24,10 @@ export function EmergencyBanner({ onCallTrigger }: EmergencyBannerProps) {
             </div>
             <div className="flex flex-col gap-gutter-xs">
               <h2 id="emergency-title" className="font-headline text-title-lg text-primary">
-                Besoin d&apos;une assistance médicale urgente ?
+                {t.title}
               </h2>
               <p className="font-body text-body-md text-on-surface-variant max-w-prose">
-                Pour toute situation nécessitant une intervention immédiate, contactez directement les services
-                d&apos;urgence compétents. Les formulaires en ligne ne sont pas destinés aux urgences médicales.
+                {t.description}
               </p>
             </div>
           </div>
@@ -34,7 +39,7 @@ export function EmergencyBanner({ onCallTrigger }: EmergencyBannerProps) {
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               call
             </span>
-            <span>0669 94 83 09</span>
+            <span dir="ltr">0669 94 83 09</span>
           </a>
         </div>
       </div>

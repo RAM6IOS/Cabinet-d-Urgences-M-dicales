@@ -1,14 +1,24 @@
 import { useState } from 'react';
-import type { NavigateFn, PageRoute } from '../types';
+import { TRANSLATIONS } from '../i18n/translations';
+import type { Language, NavigateFn, PageRoute } from '../types';
 
 interface HeaderProps {
   currentRoute: PageRoute;
+  language: Language;
+  onLanguageChange: (lang: Language) => void;
   onNavigate: NavigateFn;
   onCallTrigger: () => void;
 }
 
-export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps) {
+export function Header({
+  currentRoute,
+  language,
+  onLanguageChange,
+  onNavigate,
+  onCallTrigger,
+}: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const t = TRANSLATIONS[language].header;
 
   const handleNav = (route: PageRoute, hash?: string) => {
     setMobileMenuOpen(false);
@@ -22,8 +32,10 @@ export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps)
 
   const mobileLinkClass = (isActive: boolean) =>
     isActive
-      ? 'px-gutter-md py-2.5 rounded bg-primary-container text-primary font-label text-label-lg text-left'
-      : 'px-gutter-md py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg text-left';
+      ? 'px-gutter-md py-2.5 rounded bg-primary-container text-primary font-label text-label-lg text-start'
+      : 'px-gutter-md py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg text-start';
+
+  const nextLanguage: Language = language === 'fr' ? 'ar' : 'fr';
 
   return (
     <header className="sticky top-0 z-40 bg-surface border-b border-outline-variant">
@@ -43,15 +55,15 @@ export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps)
           </div>
           <div>
             <span className="font-headline text-title-md text-primary block leading-tight whitespace-nowrap">
-              Dr Ouzeri
+              {t.brandTitle}
             </span>
             <span className="font-label text-label-sm text-outline block whitespace-nowrap">
-              Urgences Médicales · Boufarik
+              {t.brandSubtitle}
             </span>
           </div>
         </a>
 
-        <nav aria-label="Navigation principale" className="hidden lg:flex items-center gap-gutter-lg">
+        <nav aria-label={t.mainNavLabel} className="hidden lg:flex items-center gap-gutter-lg">
           <a
             href="#accueil"
             aria-current={currentRoute === 'accueil' ? 'page' : undefined}
@@ -61,7 +73,7 @@ export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps)
             }}
             className={navLinkClass(currentRoute === 'accueil')}
           >
-            Accueil
+            {t.navAccueil}
           </a>
           <a
             href="#le-cabinet"
@@ -72,7 +84,7 @@ export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps)
             }}
             className={navLinkClass(currentRoute === 'le-cabinet')}
           >
-            Le Cabinet
+            {t.navCabinet}
           </a>
           <a
             href="#nos-services"
@@ -83,7 +95,7 @@ export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps)
             }}
             className={navLinkClass(currentRoute === 'nos-services')}
           >
-            Nos Services
+            {t.navServices}
           </a>
           <a
             href="#infos-pratiques"
@@ -93,7 +105,7 @@ export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps)
             }}
             className={navLinkClass(false)}
           >
-            Informations Pratiques
+            {t.navInfos}
           </a>
           <a
             href="#prendre-contact"
@@ -104,11 +116,42 @@ export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps)
             }}
             className={navLinkClass(currentRoute === 'prendre-contact')}
           >
-            Contact
+            {t.navContact}
           </a>
         </nav>
 
         <div className="hidden lg:flex items-center gap-gutter-md shrink-0">
+          <div
+            role="group"
+            aria-label={t.languageLabel}
+            className="inline-flex items-center rounded border border-outline-variant bg-surface-container-low p-0.5 shrink-0"
+          >
+            <button
+              type="button"
+              onClick={() => onLanguageChange('fr')}
+              aria-pressed={language === 'fr'}
+              className={`px-2 py-1 rounded text-label-sm font-label transition-colors duration-150 whitespace-nowrap ${
+                language === 'fr'
+                  ? 'bg-primary text-on-primary'
+                  : 'text-on-surface-variant hover:text-primary'
+              }`}
+            >
+              FR
+            </button>
+            <button
+              type="button"
+              onClick={() => onLanguageChange('ar')}
+              aria-pressed={language === 'ar'}
+              className={`px-2 py-1 rounded text-label-sm font-label transition-colors duration-150 whitespace-nowrap ${
+                language === 'ar'
+                  ? 'bg-primary text-on-primary'
+                  : 'text-on-surface-variant hover:text-primary'
+              }`}
+            >
+              عربي
+            </button>
+          </div>
+
           <a
             href="tel:0669948309"
             onClick={onCallTrigger}
@@ -117,7 +160,7 @@ export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps)
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               call
             </span>
-            <span>0669 94 83 09</span>
+            <span dir="ltr">0669 94 83 09</span>
           </a>
           <a
             href="#prendre-contact"
@@ -127,11 +170,19 @@ export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps)
             }}
             className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-secondary text-on-secondary hover:bg-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 whitespace-nowrap shrink-0"
           >
-            <span className="font-label text-label-lg">Contacter le cabinet</span>
+            <span className="font-label text-label-lg">{t.ctaContact}</span>
           </a>
         </div>
 
         <div className="flex lg:hidden items-center gap-gutter-sm">
+          <button
+            type="button"
+            onClick={() => onLanguageChange(nextLanguage)}
+            aria-label={t.languageLabel}
+            className="inline-flex items-center justify-center px-2.5 py-2 rounded border border-outline-variant bg-surface-container-low text-primary font-label text-label-sm whitespace-nowrap shrink-0"
+          >
+            {language === 'fr' ? 'عربي' : 'FR'}
+          </button>
           <a
             href="tel:0669948309"
             onClick={onCallTrigger}
@@ -140,13 +191,13 @@ export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps)
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               call
             </span>
-            <span>Appeler</span>
+            <span>{t.ctaCallShort}</span>
           </a>
           <button
             type="button"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-menu"
-            aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-label={mobileMenuOpen ? t.closeMenu : t.openMenu}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             className="inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-surface text-primary hover:bg-surface-container-low"
           >
@@ -162,7 +213,7 @@ export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps)
           id="mobile-menu"
           className="lg:hidden bg-surface border-t border-outline-variant px-gutter-lg py-gutter-lg"
         >
-          <nav aria-label="Navigation mobile" className="flex flex-col gap-gutter-sm">
+          <nav aria-label={t.mobileNavLabel} className="flex flex-col gap-gutter-sm">
             <a
               href="#accueil"
               aria-current={currentRoute === 'accueil' ? 'page' : undefined}
@@ -172,7 +223,7 @@ export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps)
               }}
               className={mobileLinkClass(currentRoute === 'accueil')}
             >
-              Accueil
+              {t.navAccueil}
             </a>
             <a
               href="#le-cabinet"
@@ -183,7 +234,7 @@ export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps)
               }}
               className={mobileLinkClass(currentRoute === 'le-cabinet')}
             >
-              Le Cabinet
+              {t.navCabinet}
             </a>
             <a
               href="#nos-services"
@@ -194,7 +245,7 @@ export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps)
               }}
               className={mobileLinkClass(currentRoute === 'nos-services')}
             >
-              Nos Services
+              {t.navServices}
             </a>
             <a
               href="#infos-pratiques"
@@ -204,7 +255,7 @@ export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps)
               }}
               className={mobileLinkClass(false)}
             >
-              Informations Pratiques
+              {t.navInfos}
             </a>
             <a
               href="#prendre-contact"
@@ -215,7 +266,7 @@ export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps)
               }}
               className={mobileLinkClass(currentRoute === 'prendre-contact')}
             >
-              Contact
+              {t.navContact}
             </a>
             <a
               href="#demande-rendez-vous"
@@ -226,7 +277,7 @@ export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps)
               }}
               className={mobileLinkClass(currentRoute === 'demande-rendez-vous')}
             >
-              Demande de rendez-vous
+              {t.navRdv}
             </a>
             <div className="pt-gutter-sm border-t border-outline-variant mt-gutter-xs">
               <a
@@ -237,7 +288,7 @@ export function Header({ currentRoute, onNavigate, onCallTrigger }: HeaderProps)
                 }}
                 className="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-secondary text-on-secondary font-label text-label-lg"
               >
-                Contacter le cabinet
+                {t.ctaContact}
               </a>
             </div>
           </nav>

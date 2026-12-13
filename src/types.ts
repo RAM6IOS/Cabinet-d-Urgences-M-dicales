@@ -1,3 +1,5 @@
+export type Language = 'fr' | 'ar';
+
 export type PageRoute =
   | 'accueil'
   | 'le-cabinet'
